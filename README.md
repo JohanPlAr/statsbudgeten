@@ -52,10 +52,13 @@ Använd den här README-filen som projektets produktbrief och arbetsordning. Byg
 
 - Responsiv React/Vite-app med svensk redaktionell form och tangentbordsvänliga kontroller.
 - Proportionell treemap för alla 27 utgiftsområden, sökning, detaljpanel och sorterad jämförelselista.
+- Ett extra drill-down-lager från varje utgiftsområde till samtliga anslag i regeringens budgetförslag för 2027. Varje anslag har kod, namn, belopp, andel av området och länk till rätt officiell bilaga.
+- Anslagsbeloppen är inlästa från tabell 1.1 ”Anslagsbelopp” i var och en av de 27 officiella områdesbilagorna. De anges i tusental kronor. En integritetskontroll säkerställer att posterna summerar exakt till bilagans publicerade totalsumma.
 - Växling mellan beslutade utgiftsramar 2026 och föreslagna ramar 2027.
 - Officiella tabellvärden inlagda i miljoner kronor. Totalerna är 1 543 318 mnkr för 2026 och 1 573 191 mnkr för förslaget 2027.
 - Förändringstal bevaras som publicerade. De kan avvika med 1 mnkr från subtraktion av visade heltal på grund av avrundning i källtabellen.
 - Källor: regeringens [sammanfattning med tabellen](https://www.regeringen.se/artiklar/2026/11/budgetpropositionen-for-2027-pa-fem-minuter/) och [budgetpropositionen prop. 2026/27:1](https://www.regeringen.se/rattsliga-dokument/proposition/2026/11/prop.-2026271). Kontrollerad 2026-12-02.
+- Drill-down-datan är enbart förslaget 2027. Om användaren öppnar anslagsnivån från 2026-vyn växlar appen tydligt till förslag 2027; inga anslagssiffror för 2026 uppskattas eller återanvänds.
 
 ## Köra lokalt
 
@@ -69,4 +72,4 @@ Första gången behöver Pages aktiveras i GitHub: **Settings → Pages → Buil
 
 ## Avgränsningar och nästa steg
 
-Den första versionen visar utgiftsramar, inte inkomster eller flöden från enskilda skatteintäkter till specifika verksamheter. Lägg till sådana samband först när jämförbar officiell källdata har hittats. Nästa datasteg är att kontrollera enskilda områden och anslag mot propositionens respektive bilagor samt lägga till inkomstsidan som en separat vy med tydlig metodbeskrivning.
+Appen visar utgiftsramar och anslag, inte inkomster eller flöden från enskilda skatteintäkter till specifika verksamheter. Lägg till sådana samband först när jämförbar officiell källdata har hittats. Nästa steg är att lägga till inkomstsidan som en separat vy, med tydlig metodbeskrivning och utan att antyda öronmärkning där den inte finns.

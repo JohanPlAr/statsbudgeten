@@ -75,6 +75,8 @@ h2 { margin-bottom: 0; font-size: clamp(42px, 5vw, 61px); line-height: 1.04; }
 .tab { padding: 8px 14px; border: 0; border-radius: 18px; background: transparent; color: #64736a; cursor: pointer; font-size: 10px; transition: .18s ease; }
 .tab:hover { color: var(--ink); }
 .tab.active { background: var(--forest); color: #fff; box-shadow: 0 2px 5px #25473924; }
+.back-to-areas { padding: 8px 0; border: 0; background: transparent; color: #526e4d; cursor: pointer; font-size: 11px; font-weight: 600; }
+.back-to-areas:hover { color: var(--forest); }
 .search-box { min-width: 220px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid #cfd7cb; border-radius: 3px; background: #eff2eb; }
 .search-icon { color: #78877b; font-size: 20px; line-height: 1; transform: rotate(-20deg); }
 .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 10px; }
@@ -119,13 +121,17 @@ h2 { margin-bottom: 0; font-size: clamp(42px, 5vw, 61px); line-height: 1.04; }
 .positive { color: #4a7447 !important; }
 .negative { color: #a35b4c !important; }
 .detail-help { margin: auto 0 0; padding-top: 16px; color: #7a867b; font-size: 9px; line-height: 1.55; }
+.drilldown-link { margin-top: 14px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #90a67f; background: #e8eee1; color: #33563d; cursor: pointer; font-size: 10px; font-weight: 600; text-align: left; }
+.drilldown-link:hover { background: #d3e2ca; }
+.annex-link { margin-top: 14px; color: #456b42; font-size: 10px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.annex-link span { padding-left: 4px; }
 
 .list-header { display: flex; align-items: end; justify-content: space-between; margin: 45px 0 13px; }
 .list-header .eyebrow { margin-bottom: 10px; }
 .list-header h3 { margin-bottom: 0; font: 600 23px var(--display); letter-spacing: -.8px; }
 .list-count { padding-bottom: 4px; color: #7c897f; font: 9px var(--mono); letter-spacing: .4px; }
 .area-list { border-top: 1px solid #cbd4c8; }
-.area-row { width: 100%; min-height: 49px; padding: 8px 10px 8px 4px; display: grid; grid-template-columns: 30px minmax(190px, 1.5fr) minmax(90px, 1fr) 90px 70px; align-items: center; gap: 13px; border: 0; border-bottom: 1px solid #d4dbd1; background: transparent; text-align: left; cursor: pointer; transition: background .16s; }
+.area-row { width: 100%; min-height: 49px; padding: 8px 10px 8px 4px; display: grid; grid-template-columns: 42px minmax(190px, 1.5fr) minmax(90px, 1fr) 90px 70px; align-items: center; gap: 13px; border: 0; border-bottom: 1px solid #d4dbd1; background: transparent; text-align: left; cursor: pointer; transition: background .16s; }
 .area-row:hover, .area-row:focus-visible, .area-row.row-selected { background: #dce5d8; }
 .area-row:focus-visible, .tab:focus-visible, .show-more:focus-visible, .text-link:focus-visible, a:focus-visible { outline: 2px solid #456b42; outline-offset: 3px; }
 .row-rank { color: #89968b; font: 9px var(--mono); }
@@ -168,7 +174,8 @@ h2 { margin-bottom: 0; font-size: clamp(42px, 5vw, 61px); line-height: 1.04; }
   .detail-topline, .detail-card h3, .detail-amount, .detail-exact, .detail-rule, .detail-help { grid-column: 1 / -1; }
   .detail-card h3 { margin-top: 13px; margin-bottom: 8px; }
   .detail-rule { margin: 12px 0; }
-  .change-box { grid-column: 2; grid-row: 4 / span 2; margin-top: 0; align-self: stretch; }
+  .change-box { grid-column: 2; grid-row: auto; margin-top: 0; align-self: stretch; }
+  .drilldown-link, .annex-link { grid-column: 1 / -1; }
   .detail-help { margin-top: 10px; }
 }
 @media (max-width: 620px) {
@@ -218,7 +225,7 @@ h2 { margin-bottom: 0; font-size: clamp(42px, 5vw, 61px); line-height: 1.04; }
   .comparison-row strong { font-size: 8px; }
   .list-header { margin-top: 35px; }
   .list-header h3 { font-size: 20px; }
-  .area-row { min-height: 52px; grid-template-columns: 22px minmax(0, 1fr) 75px; gap: 8px; padding-right: 3px; }
+  .area-row { min-height: 52px; grid-template-columns: 37px minmax(0, 1fr) 75px; gap: 8px; padding-right: 3px; }
   .row-rank { font-size: 8px; }
   .row-name { grid-column: 2; grid-row: 1; font-size: 9px; line-height: 1.3; }
   .row-track { grid-column: 2; grid-row: 2; align-self: start; margin-top: -3px; }
