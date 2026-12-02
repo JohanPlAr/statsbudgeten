@@ -8,6 +8,7 @@ import {
   appropriationsByArea,
   type Appropriation,
 } from './data/appropriations';
+import { countrySpending } from './data/country-spending';
 
 type View = '2027' | '2026';
 type TreemapNode = { name: string; value?: number; budgetArea?: BudgetArea; appropriation?: Appropriation; children?: TreemapNode[] };
@@ -28,6 +29,7 @@ function App() {
   const [showAll, setShowAll] = useState(false);
   const [drilldown, setDrilldown] = useState(false);
   const [selectedAppropriationCode, setSelectedAppropriationCode] = useState('1:1');
+  const [selectedCountrySectorId, setSelectedCountrySectorId] = useState<(typeof countrySpending)[number]['id']>('municipalities');
 
   const valueFor = (area: BudgetArea) => view === '2027' ? area.proposed2027 : area.approved2026;
   const shownAreas = useMemo(() => {
@@ -41,6 +43,9 @@ function App() {
   );
   const selectedAppropriation = areaAppropriations.find((item) => item.code === selectedAppropriationCode) ?? areaAppropriations[0];
   const selectedAreaExactTkr = appropriationTotalsTkr[selected.id];
+  const selectedCountrySector = countrySpending.find((sector) => sector.id === selectedCountrySectorId) ?? countrySpending[0];
+  const largestCountrySectorTkr = Math.max(...countrySpending.map((sector) => sector.amountTkr));
+  const largestCountryItemTkr = Math.max(1, ...selectedCountrySector.items.map((item) => item.amountTkr));
   const currentTotal = view === '2027' ? totals.proposed2027 : totals.approved2026;
   const largestArea = [...budgetAreas].sort((a, b) => valueFor(b) - valueFor(a))[0];
   const changePercent = (totals.changeOfficial / totals.approved2026) * 100;
@@ -80,6 +85,7 @@ function App() {
         </a>
         <nav className="top-links" aria-label="Huvudmeny">
           <a href="#utforska">Utforska</a>
+          <a href="#hela-landet">Hela landet</a>
           <a href="#om-budgeten">Om budgeten</a>
         </nav>
         <span className="year-chip"><span className="status-dot" /> Budgetförslag · 2027</span>
@@ -275,6 +281,75 @@ function App() {
                 })}
             </div>
             {(drilldown ? shownAppropriations.length : shownAreas.length) > 8 && <button className="show-more" onClick={() => setShowAll((value) => !value)}>{showAll ? 'Visa färre poster' : `Visa alla ${drilldown ? shownAppropriations.length : shownAreas.length} ${drilldown ? 'anslag' : 'områden'}`} <span aria-hidden="true">{showAll ? '↑' : '↓'}</span></button>}
+          </div>
+        </section>
+
+        <section className="country-section" id="hela-landet">
+          <div className="page-width">
+            <div className="section-heading country-heading">
+              <div>
+                <p className="eyebrow"><span className="eyebrow-line" /> UTANFÖR STATSBUDGETEN</p>
+                <h2>Hela landet,<br className="mobile-break" /> <em>i samma bild.</em></h2>
+              </div>
+              <p className="section-aside">Tre nationella mått för 2025.<br />Klicka för att se innehållet bakom summan.</p>
+            </div>
+
+            <p className="country-intro">Kommuner och regioner står för stora delar av välfärdens verksamhet. Pensioner är en annan stor pengaström. Beloppen nedan visar <strong>hela landets nivå</strong> — inte enskilda kommuner, regioner eller personer.</p>
+
+            <div className="country-metrics" role="group" aria-label="Välj nationellt kostnadsmått">
+              {countrySpending.map((sector) => (
+                <button
+                  key={sector.id}
+                  className={`country-metric${selectedCountrySector.id === sector.id ? ' country-metric-selected' : ''}`}
+                  onClick={() => setSelectedCountrySectorId(sector.id)}
+                  aria-pressed={selectedCountrySector.id === sector.id}
+                >
+                  <span className="country-metric-label">{sector.name}</span>
+                  <strong>{amountTkr(sector.amountTkr)}</strong>
+                  <span className="country-measure">{sector.measure}</span>
+                  <span className="country-track" aria-hidden="true"><span style={{ width: `${(sector.amountTkr / largestCountrySectorTkr) * 100}%` }} /></span>
+                </button>
+              ))}
+            </div>
+
+            <div className="country-detail" aria-live="polite">
+              <div className="country-detail-heading">
+                <div>
+                  <p className="eyebrow"><span className="eyebrow-line" /> {selectedCountrySector.measure.toLocaleUpperCase('sv-SE')}</p>
+                  <h3>{selectedCountrySector.name} <em>i hela Sverige.</em></h3>
+                </div>
+                <strong className="country-total">{amountTkr(selectedCountrySector.amountTkr)}</strong>
+              </div>
+
+              {selectedCountrySector.items.length > 0 ? (
+                <div className="country-breakdown" aria-label={`Nationell fördelning: ${selectedCountrySector.name}`}>
+                  {selectedCountrySector.items.map((item) => (
+                    <div className="country-breakdown-row" key={item.id}>
+                      <span className="country-breakdown-name">{item.name}</span>
+                      <span className="country-breakdown-track" aria-hidden="true"><span style={{ width: `${(item.amountTkr / largestCountryItemTkr) * 100}%` }} /></span>
+                      <strong>{amountTkr(item.amountTkr)}</strong>
+                      <span className="country-share">{formatMdkr.format((item.amountTkr / selectedCountrySector.amountTkr) * 100)} %</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="pension-detail">
+                  <span className="pension-symbol" aria-hidden="true">↗</span>
+                  <p><strong>483 miljarder kronor betalades ut under 2025</strong> av Pensionsmyndigheten. Det här är myndighetens totala utbetalningar av pensioner och relaterade förmåner — inte bara allmän pension.</p>
+                </div>
+              )}
+
+              <div className="country-source">
+                <span className="source-icon" aria-hidden="true">↗</span>
+                <div>
+                  <span className="source-label">OFFICIELL KÄLLA · RIKET · 2025</span>
+                  <a href={selectedCountrySector.sourceUrl} target="_blank" rel="noreferrer">{selectedCountrySector.sourceLabel}</a>
+                  <span className="country-source-note">{selectedCountrySector.unitNote} {selectedCountrySector.note}</span>
+                </div>
+              </div>
+            </div>
+
+            <p className="country-caveat">Viktigt: detta är separata nationella mått — inte en ny totalsumma för ”Sveriges budget”. Kommuner och regioner redovisas med SCB:s bruttokostnader; pensioner med Pensionsmyndighetens utbetalningar. Redovisningssätten skiljer sig och flöden mellan offentliga aktörer kan överlappa, så beloppen ska inte summeras med varandra eller med statsbudgetens 2027-förslag.</p>
           </div>
         </section>
 
