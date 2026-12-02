@@ -1,0 +1,66 @@
+# Statsbudgeten — pengar i rörelse
+
+En svensk, lättbegriplig visualisering av statens budget: var pengarna kommer ifrån, vart de går och hur stora skillnaderna mellan utgiftsområdena faktiskt är.
+
+## Arbetsinstruktioner för bygget
+
+Använd den här README-filen som projektets produktbrief och arbetsordning. Bygg appen stegvis och uppdatera detta dokument när ett steg är färdigt. Prioritera begriplighet, korrekthet och jämförbarhet framför mängden data.
+
+### 1. Källor och faktakrav
+
+- Börja med budgetpropositionen för 2027, eftersom projektets ingångskälla är regeringens artikel [Budgetpropositionen för 2027 på fem minuter](https://www.regeringen.se/artiklar/2026/11/budgetpropositionen-for-2027-pa-fem-minuter/).
+- Hämta exakta belopp från propositionens officiella tabeller/bilagor, inte från avrundade sammanfattningar om tabellvärden finns.
+- Spara källa, URL, budgetår, enhet, hämt-/kontrolldatum och eventuell definition med varje datamängd. Visa källan nära visualiseringen.
+- Hitta aldrig på, extrapolera eller presentera platshållarvärden som fakta. Om en post inte går att verifiera ska den märkas tydligt som saknad/ej verifierad.
+- Skilj på statens inkomster, utgifter, utgiftsområden, myndigheters anslag och bredare offentliga finanser. Blanda inte ihop dem i samma total.
+- Förklara om belopp är budgeterade, föreslagna eller utfall, och om de anges i löpande priser.
+
+### 2. Målgrupp och upplevelse
+
+- Appens gränssnitt ska vara på svenska.
+- Hjälp en nyfiken person att förstå statsbudgeten utan förkunskaper.
+- Den viktigaste visuella egenskapen är storleksskillnad: yta/längd ska vara proportionell mot belopp. Små poster måste fortfarande gå att hitta och läsa.
+- Ge användaren möjlighet att byta år när jämförbara och verifierade år finns.
+- Visa belopp i miljarder kronor som standard, med exaktare värde i detaljvy.
+- Förklara begrepp och begränsningar i korta, tydliga texter.
+
+### 3. Implementationsordning
+
+1. Skapa ett körbart webbprojekt med en enkel, responsiv struktur.
+2. Bygg en första översikt som gör beloppsskillnader tydliga, med interaktion för att välja eller söka utgiftsposter.
+3. Lägg data i en separat, typad datamodell med metadata och verifierbar källhänvisning.
+4. Lägg endast in belopp som kunnat spåras till officiell källa. Om källdata ännu inte finns lokalt: gör en tydlig tom-/källstatusvy, inte fejkdata.
+5. Lägg till tillgänglighet, mobilanpassning, metodförklaring och källor.
+6. Kör bygg-/typkontroller och dokumentera hur appen startas.
+
+### 4. Designriktning
+
+- Redaktionell, saklig och varm visualisering snarare än ett generiskt admin-gränssnitt.
+- Tydlig typografisk hierarki, luft, diskret färgpalett och konsekvent formatering av svenska kronor.
+- Prioritera en proportionell treemap-/stapellösning innan mer komplicerade flödesdiagram. Ett flöde får bara antyda faktiska samband om de stöds av källdata.
+- Interaktioner ska fungera med tangentbord och ha synliga fokuslägen. Färg får inte vara enda bärare av information.
+
+### 5. Definition av klart
+
+- Projektet går att installera, starta och bygga enligt instruktioner.
+- Visualiseringen förklarar vad den jämför och hur yta/längd motsvarar belopp.
+- Varje visat budgetbelopp har en spårbar officiell källa och rätt år/status/enhet.
+- Databegränsningar och metod är synliga; saknade uppgifter förväxlas inte med noll.
+- Gränssnittet fungerar på mobil och kan användas utan mus.
+
+## Genomfört — första versionen
+
+- Responsiv React/Vite-app med svensk redaktionell form och tangentbordsvänliga kontroller.
+- Proportionell treemap för alla 27 utgiftsområden, sökning, detaljpanel och sorterad jämförelselista.
+- Växling mellan beslutade utgiftsramar 2026 och föreslagna ramar 2027.
+- Officiella tabellvärden inlagda i miljoner kronor. Totalerna är 1 543 318 mnkr för 2026 och 1 573 191 mnkr för förslaget 2027.
+- Förändringstal bevaras som publicerade. De kan avvika med 1 mnkr från subtraktion av visade heltal på grund av avrundning i källtabellen.
+- Källor: regeringens [sammanfattning med tabellen](https://www.regeringen.se/artiklar/2026/11/budgetpropositionen-for-2027-pa-fem-minuter/) och [budgetpropositionen prop. 2026/27:1](https://www.regeringen.se/rattsliga-dokument/proposition/2026/11/prop.-2026271). Kontrollerad 2026-12-02.
+
+## Köra lokalt
+
+Installera beroenden med `npm install`. Starta utvecklingsservern med `npm run dev`. Kontrollera produktionsbygget med `npm run build`.
+
+## Avgränsningar och nästa steg
+
+Den första versionen visar utgiftsramar, inte inkomster eller flöden från enskilda skatteintäkter till specifika verksamheter. Lägg till sådana samband först när jämförbar officiell källdata har hittats. Nästa datasteg är att kontrollera enskilda områden och anslag mot propositionens respektive bilagor samt lägga till inkomstsidan som en separat vy med tydlig metodbeskrivning.
