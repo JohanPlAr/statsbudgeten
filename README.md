@@ -61,6 +61,12 @@ Använd den här README-filen som projektets produktbrief och arbetsordning. Byg
 
 Installera beroenden med `npm install`. Starta utvecklingsservern med `npm run dev`. Kontrollera produktionsbygget med `npm run build`.
 
+## Publicera på GitHub Pages
+
+Projektet är konfigurerat för repositoryt `JohanPlAr/statsbudgeten` och publiceras på [johanplar.github.io/statsbudgeten](https://johanplar.github.io/statsbudgeten/). Workflow-filen `.github/workflows/deploy.yml` bygger och publicerar appen automatiskt vid push till `main`, eller manuellt via GitHub Actions.
+
+Första gången behöver Pages aktiveras i GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**. Därefter visar workflow-körningen länken till den publicerade webbplatsen. GitHub Actions bygger med `npm run build:pages`, som ställer in rätt sökväg för projektwebbplatsens resurser. Vanlig lokal utveckling fortsätter använda `npm run dev` och `npm run build`.
+
 ## Avgränsningar och nästa steg
 
 Den första versionen visar utgiftsramar, inte inkomster eller flöden från enskilda skatteintäkter till specifika verksamheter. Lägg till sådana samband först när jämförbar officiell källdata har hittats. Nästa datasteg är att kontrollera enskilda områden och anslag mot propositionens respektive bilagor samt lägga till inkomstsidan som en separat vy med tydlig metodbeskrivning.
